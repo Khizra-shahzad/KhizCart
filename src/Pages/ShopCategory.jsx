@@ -3,39 +3,41 @@ import './CSS/ShopCategory.css';
 import { ShopContext } from '../Context/ShopContext';
 import dropdown_icon from '../Components/Assets/dropdown_icon.png';
 import Item from '../Components/Items/Item';
+// Make sure all_product.js uses default export
 import all_product from '../Components/Assets/all_product';
-const ShopCategory = (props) => {
-  const { all_products } = useContext(ShopContext);
+
+const ShopCategory = ({ banner, category }) => {
+  const { all_products } = useContext(ShopContext); // You can use context if needed
+
+  // Filter products by category
+  const filteredProducts = all_product.filter((item) => item.category === category);
 
   return (
     <div className='shop-category'>
-      <img className='shopcategory-banner' src={props.banner} alt='' />
+      <img className='shopcategory-banner' src={banner} alt='Category Banner' />
+      
       <div className='shopcategory-indexSort'>
         <p>
-          <span>Showing 1-12</span> out of 36 products
+          <span>Showing 1-{filteredProducts.length}</span> out of {filteredProducts.length} products
         </p>
         <div className='shopcategory-sort'>
-          Sort by <img src={dropdown_icon} alt='' />
+          Sort by <img src={dropdown_icon} alt='Dropdown Icon' />
         </div>
       </div>
+
       <div className='shopcategory-products'>
-        {all_product.map((item, i) => {
-          if (props.category == item.category) {
-            return (
-              <Item
-                key={i}
-                id={item.id}
-                name={item.name}
-                image={item.image}
-                new_price={item.new_price}
-                old_price={item.old_price}
-              />
-            );
-          } else {
-            return null;
-          }
-        })}
+        {filteredProducts.map((item, i) => (
+          <Item
+            key={i}
+            id={item.id}
+            name={item.name}
+            image={item.image}
+            new_price={item.new_price}
+            old_price={item.old_price}
+          />
+        ))}
       </div>
+
       <div className='shopcategory-loadmore'>Explore More</div>
     </div>
   );
