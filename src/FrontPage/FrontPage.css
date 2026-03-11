@@ -1,0 +1,108 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.front-page-container {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: #ffb6c1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.main-content {
+  text-align: center;
+  max-width: 600px;
+  margin-top: 10vh;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.main-heading {
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  margin-bottom: 1rem;
+}
+
+.welcome-text {
+  font-size: 1.5rem;
+  color: #666;
+  margin-bottom: 2.5rem;
+}
+
+.cta-button {
+  background-color: white;
+  color: #ff69b4;
+  padding: 15px 45px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  margin: 15px 0;
+}
+
+.cta-button:hover {
+  background-color: #fff0f5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.happy-shopping {
+  color: #777;
+  font-style: italic;
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.advertisement-section {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 15px 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  margin: 20px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  bottom: auto;
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .main-heading {
+    font-size: 2.2rem;
+  }
+
+  .welcome-text {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  .cta-button {
+    padding: 12px 35px;
+    font-size: 1rem;
+  }
+
+  .advertisement-section {
+    padding: 12px 20px;
+    bottom: 10px;
+  }
+
+  .front-page-container {
+    padding: 30px 15px;
+  }
+}
